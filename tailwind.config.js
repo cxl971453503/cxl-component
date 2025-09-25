@@ -62,6 +62,6 @@ module.exports = {
   plugins: [],
   // 为组件库提供更好的样式隔离
   corePlugins: {
-    preflight: false, // 禁用 Tailwind 的默认样式重置
+    preflight: true, // 启用 Tailwind 的默认样式重置
   },
 }

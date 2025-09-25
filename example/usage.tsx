@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Input, Select, SelectOption, Form, FormField } from '../dist/index';
+import { Input, Select, SelectOption, Form, FormField } from 'cxl-component';
+// import { Input, Select, SelectOption, Form, FormField } from '../src/index';
 
 // 使用示例
 function ExampleUsage() {
   const [inputValue, setInputValue] = useState('');
   const [selectValue, setSelectValue] = useState('');
-  const [emailValue, setEmailValue] = useState('');
 
   const selectOptions: SelectOption[] = [
     { value: 'option1', label: '选项1' },
@@ -85,7 +85,9 @@ function ExampleUsage() {
             <Select
               options={selectOptions}
               value={selectValue}
-              onChange={setSelectValue}
+              onChange={(value) => {
+                setSelectValue(value as string)
+              }}
               placeholder="请选择..."
               size="medium"
             />

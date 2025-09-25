@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import './Form.css';
 
 export interface FormFieldProps {
   /**
@@ -68,21 +67,21 @@ export const FormField: React.FC<FormFieldProps> = ({
   const fieldError = error || (formContext && name ? formContext.errors[name] : '');
   
   const fieldClasses = [
-    'my-form-field',
+    'mb-4',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const labelClasses = [
-    'my-form-label',
+    'block text-sm font-medium text-gray-700 mb-1',
     labelClassName,
   ]
     .filter(Boolean)
     .join(' ');
 
   const errorClasses = [
-    'my-form-error',
+    'text-sm text-red-600 mt-1',
     errorClassName,
   ]
     .filter(Boolean)
@@ -93,7 +92,7 @@ export const FormField: React.FC<FormFieldProps> = ({
       {label && (
         <label className={labelClasses}>
           {label}
-          {required && <span className="my-form-required">*</span>}
+          {required && <span className="text-red-500 ml-1">*</span>}
         </label>
       )}
       {children}
@@ -200,7 +199,7 @@ export const Form: React.FC<FormProps> = ({
   };
 
   const formClasses = [
-    'my-form',
+    'space-y-4',
     className,
   ]
     .filter(Boolean)
