@@ -1,5 +1,5 @@
 {
-  "name": "cxl-component",
+  "name": "cxl-react-components",
   "version": "1.0.0",
   "description": "一个简单易用的React组件库，包含输入框和下拉框组件",
   "main": "dist/index.js",
@@ -60,12 +60,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitee.com/Cxl0831/cxl-component.git"
+    "url": "https://github.com/cxl971453503/cxl-component"
   },
   "bugs": {
-    "url": "https://gitee.com/Cxl0831/cxl-component/issues"
+    "url": "https://github.com/cxl971453503/cxl-component/issues"
   },
-  "homepage": "https://gitee.com/Cxl0831/cxl-component#readme",
+  "homepage": "https://github.com/cxl971453503/cxl-component#readme",
   "dependencies": {
     "tailwind-merge": "^3.3.1"
   }

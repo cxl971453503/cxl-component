@@ -75,7 +75,7 @@ const CardCarouselDemo: React.FC = () => {
           {/* 代码示例 */}
           <div className="bg-gray-900 rounded-lg p-4">
             <pre className="text-sm text-gray-300 overflow-x-auto">
-              <code>{`import { CardCarousel, Card } from 'cxl-component';
+            <code>{`import { CardCarousel, Card } from 'cxl-react-components';
 
 const data = [
   { id: 1, title: '产品 1', description: '描述', price: '¥99', image: '🛍️' },

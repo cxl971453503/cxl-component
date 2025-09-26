@@ -54,10 +54,10 @@ node scripts/publish.js
 
 ```bash
 # 检查包是否发布成功
-npm view cxl-component
+npm view cxl-react-components
 
 # 在另一个项目中测试安装
-npm install cxl-component
+npm install cxl-react-components
 ```
 
 ## 版本管理
@@ -92,15 +92,15 @@ npm publish --tag alpha
 ### 安装
 
 ```bash
-npm install cxl-component
+npm install cxl-react-components
 ```
 
 ### 在 React 项目中使用
 
 ```tsx
 import React from "react";
-import { Input, Select } from "cxl-component";
-import "cxl-component/dist/index.css";
+import { Input, Select } from "cxl-react-components";
+import "cxl-react-components/dist/index.css";
 
 function App() {
   return (

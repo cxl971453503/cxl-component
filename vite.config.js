@@ -13,7 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      'cxl-component': path.resolve(__dirname, './dist/index.esm.js'),
+      'cxl-react-components': path.resolve(__dirname, './dist/index.esm.js'),
       '../dist/index': path.resolve(__dirname, './dist/index.esm.js')
     }
   },

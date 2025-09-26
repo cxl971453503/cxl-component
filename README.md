@@ -35,7 +35,7 @@
 ## 安装
 
 ```bash
-npm install cxl-component
+npm install cxl-react-components
 ```
 
 ## 🚀 快速开始
@@ -43,14 +43,14 @@ npm install cxl-component
 ### 安装
 
 ```bash
-npm install cxl-component
+npm install cxl-react-components
 ```
 
 ### 基础用法
 
 ```tsx
 import React from "react";
-import { CardCarousel, Card } from "cxl-component";
+import { CardCarousel, Card } from "cxl-react-components";
 
 const data = [
   {
@@ -107,7 +107,7 @@ function App() {
 ### 高级配置
 
 ```tsx
-import { CardCarousel, Card, cn } from "cxl-component";
+import { CardCarousel, Card, cn } from "cxl-react-components";
 
 function AdvancedExample() {
   return (
@@ -174,7 +174,7 @@ function AdvancedExample() {
 用于智能合并 Tailwind CSS 类名的工具函数：
 
 ```tsx
-import { cn } from "cxl-component";
+import { cn } from "cxl-react-components";
 
 // 基本用法
 cn("px-4 py-2", "bg-blue-500", "text-white");
@@ -193,7 +193,7 @@ cn(["px-4", "py-2"], ["bg-blue-500"], className);
 组件库完全支持 Tailwind CSS，使用 `tailwind-merge` 智能处理样式冲突：
 
 ```tsx
-import { CardCarousel, Card, cn } from "cxl-component";
+import { CardCarousel, Card, cn } from "cxl-react-components";
 
 function CustomStyledExample() {
   return (
@@ -270,8 +270,8 @@ function CustomStyledExample() {
 
 ```bash
 # 克隆项目
-git clone https://gitee.com/Cxl0831/cxl-component.git
-cd cxl-component
+git clone https://gitee.com/Cxl0831/cxl-react-components.git
+cd cxl-react-components
 
 # 安装依赖
 npm install
@@ -314,7 +314,7 @@ src/
 
 ```tsx
 // ✅ 推荐：使用 cn 函数合并类名
-import { cn } from 'cxl-component';
+import { cn } from 'cxl-react-components';
 
 <div className={cn(
   'base-styles',
@@ -377,8 +377,8 @@ git push origin main
 
 ## 🔗 相关链接
 
-- [Gitee 仓库](https://gitee.com/Cxl0831/cxl-component)
-- [问题反馈](https://gitee.com/Cxl0831/cxl-component/issues)
+- [Gitee 仓库](https://gitee.com/Cxl0831/cxl-react-components)
+- [问题反馈](https://gitee.com/Cxl0831/cxl-react-components/issues)
 - [更新日志](CHANGELOG.md)
 
 ---
