@@ -65,5 +65,8 @@
   "bugs": {
     "url": "https://gitee.com/Cxl0831/cxl-component/issues"
   },
-  "homepage": "https://gitee.com/Cxl0831/cxl-component#readme"
+  "homepage": "https://gitee.com/Cxl0831/cxl-component#readme",
+  "dependencies": {
+    "tailwind-merge": "^3.3.1"
+  }
 }

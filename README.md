@@ -1,13 +1,30 @@
-# My Component Library
+# CXL Component Library
 
-一个简单易用的 React 组件库，包含纯粹的基础组件和表单组件。
+一个功能强大的 React 组件库，专注于提供高质量的 UI 组件，支持 Tailwind CSS 和 TypeScript。
 
-## 设计理念
+## ✨ 特性
 
-- **纯粹性**: 每个组件都保持单一职责，不包含业务逻辑
-- **可组合性**: 组件可以自由组合，满足不同需求
-- **可定制性**: 支持多种样式定制方案
-- **类型安全**: 完整的 TypeScript 类型定义
+- 🎨 **现代化设计** - 基于 Tailwind CSS 的美观组件
+- 🔧 **高度可定制** - 支持多种配置选项和样式定制
+- 📱 **响应式** - 完美适配各种屏幕尺寸
+- 🎭 **流畅动画** - 丰富的过渡效果和交互体验
+- 🛡️ **类型安全** - 完整的 TypeScript 类型定义
+- 🚀 **性能优化** - 使用 tailwind-merge 智能处理样式冲突
+- 📦 **轻量级** - 按需引入，减少包体积
+
+## 🎯 核心组件
+
+### CardCarousel 卡片切换组件
+
+一个功能强大的卡片切换组件，支持多种配置选项和自定义样式。
+
+#### 主要特性
+
+- ✅ **智能缩放** - 根据位置自动调整缩放源点
+- ✅ **自适应高度** - 根据卡片内容自动调整容器高度
+- ✅ **流畅动画** - 支持多种间距和可见数量配置
+- ✅ **完全可定制** - 支持自定义样式和类名
+- ✅ **TypeScript** - 完整的类型定义和智能提示
 
 ## 环境要求
 
@@ -21,283 +38,351 @@
 npm install cxl-component
 ```
 
-## 使用
+## 🚀 快速开始
 
-### 基础组件
+### 安装
 
-#### Input 输入框组件
-
-```tsx
-import { Input } from "cxl-component";
-
-function App() {
-  return (
-    <div>
-      <Input placeholder="请输入用户名" size="medium" />
-      <Input type="email" placeholder="请输入邮箱" />
-      <Input disabled placeholder="禁用状态" />
-      <Input
-        type="password"
-        placeholder="请输入密码"
-        size="large"
-        onChange={(e) => console.log(e.target.value)}
-      />
-    </div>
-  );
-}
+```bash
+npm install cxl-component
 ```
 
-#### Select 下拉框组件
+### 基础用法
 
 ```tsx
-import { Select } from "cxl-component";
+import React from "react";
+import { CardCarousel, Card } from "cxl-component";
 
-const options = [
-  { value: "option1", label: "选项1" },
-  { value: "option2", label: "选项2" },
-  { value: "option3", label: "选项3", disabled: true },
+const data = [
+  {
+    id: 1,
+    title: "产品 1",
+    description: "这是第一个产品",
+    price: "¥99",
+    image: "🛍️",
+  },
+  {
+    id: 2,
+    title: "产品 2",
+    description: "这是第二个产品",
+    price: "¥199",
+    image: "📱",
+  },
+  {
+    id: 3,
+    title: "产品 3",
+    description: "这是第三个产品",
+    price: "¥299",
+    image: "💻",
+  },
 ];
 
 function App() {
-  const [value, setValue] = useState("");
-
   return (
-    <div>
-      <Select
-        options={options}
-        value={value}
-        onChange={setValue}
-        placeholder="请选择..."
-        size="medium"
-      />
-    </div>
-  );
-}
-```
-
-### 表单组件
-
-#### Form 表单组件
-
-```tsx
-import { Form, FormField, Input, Select } from "cxl-component";
-
-function App() {
-  const validationRules = {
-    username: (value: string) => {
-      if (!value) return "用户名不能为空";
-      if (value.length < 3) return "用户名至少3个字符";
-      return undefined;
-    },
-    email: (value: string) => {
-      if (!value) return "邮箱不能为空";
-      if (!value.includes("@")) return "邮箱格式不正确";
-      return undefined;
-    },
-  };
-
-  const handleSubmit = (values: Record<string, any>) => {
-    console.log("表单提交:", values);
-  };
-
-  return (
-    <Form
-      initialValues={{ username: "", email: "" }}
-      validationRules={validationRules}
-      onSubmit={handleSubmit}
+    <CardCarousel
+      data={data}
+      visibleCount={3}
+      defaultIndex={1}
+      cardWidth={120}
+      cardSpacing={0}
     >
-      <FormField label="用户名" name="username" required>
-        <Input placeholder="请输入用户名" />
-      </FormField>
-
-      <FormField label="邮箱" name="email" required>
-        <Input type="email" placeholder="请输入邮箱" />
-      </FormField>
-
-      <button type="submit">提交</button>
-    </Form>
+      {data.map((item, index) => (
+        <Card key={item.id} index={index}>
+          <div className="w-64 h-80 bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col items-center justify-center p-6">
+            <div className="text-6xl mb-4">{item.image}</div>
+            <h3 className="text-xl font-bold mb-2 text-gray-800">
+              {item.title}
+            </h3>
+            <p className="text-sm text-gray-600 text-center mb-4">
+              {item.description}
+            </p>
+            <div className="text-2xl font-bold text-blue-600">{item.price}</div>
+          </div>
+        </Card>
+      ))}
+    </CardCarousel>
   );
 }
 ```
 
-## API 文档
-
-### Input Props
-
-| 属性      | 类型                           | 默认值   | 描述           |
-| --------- | ------------------------------ | -------- | -------------- |
-| size      | 'small' \| 'medium' \| 'large' | 'medium' | 输入框大小     |
-| className | string                         | -        | 自定义样式类名 |
-| style     | React.CSSProperties            | -        | 自定义内联样式 |
-
-**继承所有 HTML input 属性，包括：**
-
-- `placeholder` - 占位符文本
-- `disabled` - 是否禁用
-- `type` - 输入框类型 (text, email, password, number, tel, url)
-- `value` - 输入框值
-- `onChange` - 值改变回调
-- `onFocus` - 获得焦点回调
-- `onBlur` - 失去焦点回调
-- 等等...
-
-### Select Props
-
-| 属性              | 类型                              | 默认值      | 描述                 |
-| ----------------- | --------------------------------- | ----------- | -------------------- |
-| options           | SelectOption[]                    | -           | 选项列表             |
-| value             | string \| number                  | -           | 当前选中的值         |
-| placeholder       | string                            | '请选择...' | 占位符文本           |
-| disabled          | boolean                           | false       | 是否禁用             |
-| size              | 'small' \| 'medium' \| 'large'    | 'medium'    | 下拉框大小           |
-| onChange          | (value: string \| number) => void | -           | 值改变时的回调       |
-| className         | string                            | -           | 自定义样式类名       |
-| style             | React.CSSProperties               | -           | 自定义内联样式       |
-| dropdownClassName | string                            | -           | 下拉框容器自定义类名 |
-| optionClassName   | string                            | -           | 选项自定义类名       |
-
-### SelectOption
-
-| 属性     | 类型             | 描述     |
-| -------- | ---------------- | -------- |
-| value    | string \| number | 选项值   |
-| label    | string           | 选项标签 |
-| disabled | boolean          | 是否禁用 |
-
-### Form Props
-
-| 属性            | 类型                                   | 默认值 | 描述         |
-| --------------- | -------------------------------------- | ------ | ------------ |
-| initialValues   | Record<string, any>                    | {}     | 表单初始值   |
-| onSubmit        | (values: Record<string, any>) => void  | -      | 表单提交回调 |
-| validationRules | Record<string, (value: any) => string> | {}     | 表单验证规则 |
-| children        | ReactNode                              | -      | 子组件       |
-| className       | string                                 | -      | 自定义类名   |
-
-### FormField Props
-
-| 属性           | 类型      | 默认值 | 描述               |
-| -------------- | --------- | ------ | ------------------ |
-| label          | string    | -      | 字段标签           |
-| error          | string    | -      | 错误信息           |
-| required       | boolean   | false  | 是否必填           |
-| name           | string    | -      | 字段名称           |
-| children       | ReactNode | -      | 子组件             |
-| className      | string    | -      | 自定义类名         |
-| labelClassName | string    | -      | 标签自定义类名     |
-| errorClassName | string    | -      | 错误信息自定义类名 |
-
-## 样式定制
-
-### 1. 基础样式定制
-
-组件支持通过 `className` 和 `style` 属性进行样式定制：
+### 高级配置
 
 ```tsx
-<Input
-  label="自定义样式"
-  className="border-2 border-blue-500 rounded-lg"
-  style={{ backgroundColor: "#f0f9ff" }}
-/>
+import { CardCarousel, Card, cn } from "cxl-component";
+
+function AdvancedExample() {
+  return (
+    <CardCarousel
+      data={data}
+      visibleCount={5}
+      defaultIndex={2}
+      cardWidth={100}
+      cardSpacing={50}
+      className="h-96"
+    >
+      {data.map((item, index) => (
+        <Card
+          key={item.id}
+          index={index}
+          className="hover:scale-110 transition-transform duration-300"
+        >
+          <div
+            className={cn(
+              "w-48 h-64 rounded-lg text-white flex flex-col items-center justify-center p-4",
+              "bg-gradient-to-br from-purple-400 to-pink-400",
+              "transition-all duration-300 ease-in-out",
+              "card-carousel-inactive:opacity-60 card-carousel-inactive:shadow-md",
+              "card-carousel-active:opacity-100 card-carousel-active:shadow-xl"
+            )}
+          >
+            <div className="text-4xl mb-2">{item.image}</div>
+            <h4 className="text-lg font-bold text-center mb-2">{item.title}</h4>
+            <p className="text-sm text-center opacity-90">{item.price}</p>
+          </div>
+        </Card>
+      ))}
+    </CardCarousel>
+  );
+}
 ```
 
-### 2. Tailwind CSS 支持
+## 📚 API 文档
 
-组件库已集成 Tailwind CSS，支持原子化 CSS 类名：
+### CardCarousel Props
+
+| 属性名       | 说明             | 类型      | 默认值 |
+| ------------ | ---------------- | --------- | ------ |
+| data         | 卡片数据数组     | any[]     | —      |
+| visibleCount | 可见卡片数量     | number    | 3      |
+| defaultIndex | 默认选中卡片索引 | number    | 0      |
+| cardSpacing  | 卡片间距（像素） | number    | 0      |
+| cardWidth    | 卡片宽度（像素） | number    | 120    |
+| className    | 自定义类名       | string    | —      |
+| children     | 子组件           | ReactNode | —      |
+
+### Card Props
+
+| 属性名    | 说明       | 类型      | 默认值 |
+| --------- | ---------- | --------- | ------ |
+| index     | 卡片索引   | number    | —      |
+| className | 自定义类名 | string    | —      |
+| children  | 子组件     | ReactNode | —      |
+
+### 工具函数
+
+#### cn 函数
+
+用于智能合并 Tailwind CSS 类名的工具函数：
 
 ```tsx
-<Input
-  label="Tailwind 样式"
-  className="bg-blue-50 border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-  labelClassName="text-blue-700 font-semibold"
-  errorClassName="text-red-500"
-/>
+import { cn } from "cxl-component";
+
+// 基本用法
+cn("px-4 py-2", "bg-blue-500", "text-white");
+
+// 条件类名
+cn("base-class", isActive && "active-class", className);
+
+// 数组形式
+cn(["px-4", "py-2"], ["bg-blue-500"], className);
 ```
 
-### 3. 主题定制
+## 🎨 样式定制
+
+### Tailwind CSS 集成
+
+组件库完全支持 Tailwind CSS，使用 `tailwind-merge` 智能处理样式冲突：
+
+```tsx
+import { CardCarousel, Card, cn } from "cxl-component";
+
+function CustomStyledExample() {
+  return (
+    <CardCarousel
+      data={data}
+      visibleCount={3}
+      // 用户自定义样式会正确覆盖组件默认样式
+      className="h-32 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg border-4 border-yellow-300"
+    >
+      {data.map((item, index) => (
+        <Card
+          key={item.id}
+          index={index}
+          // 卡片自定义样式
+          className="hover:scale-110 transition-transform duration-300"
+        >
+          <div className="w-48 h-64 bg-white rounded-xl shadow-lg">
+            {/* 卡片内容 */}
+          </div>
+        </Card>
+      ))}
+    </CardCarousel>
+  );
+}
+```
+
+### 响应式设计
+
+支持响应式布局：
+
+```tsx
+<CardCarousel
+  data={data}
+  visibleCount={3}
+  className="w-full h-64 md:h-80 lg:h-96"
+>
+  {/* 卡片内容 */}
+</CardCarousel>
+```
+
+### 主题定制
 
 支持多种主题样式：
 
 ```tsx
 // 深色主题
-<Input
-  className="bg-gray-800 text-white border-gray-600 focus:border-blue-400"
-  labelClassName="text-gray-200"
-/>
+<CardCarousel
+  className="bg-gray-800 text-white"
+  cardWidth={100}
+  cardSpacing={20}
+>
+  {/* 卡片内容 */}
+</CardCarousel>
 
-// 绿色主题
-<Input
-  className="bg-green-50 border-green-300 focus:border-green-500"
-  labelClassName="text-green-700"
-/>
+// 彩色主题
+<CardCarousel
+  className="bg-gradient-to-br from-blue-500 to-purple-600"
+  cardWidth={120}
+  cardSpacing={0}
+>
+  {/* 卡片内容 */}
+</CardCarousel>
 ```
 
-### 4. 响应式设计
+## 🛠️ 开发指南
 
-支持响应式布局：
+### 环境要求
 
-```tsx
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-  <Input label="响应式输入框" className="w-full" />
-  <Input label="响应式输入框" className="w-full" />
-  <Input label="响应式输入框" className="w-full" />
-</div>
-```
+- **Node.js**: >= 18.0.0
+- **npm**: >= 8.0.0
+- **React**: >= 16.8.0
 
-### 5. 动画效果
-
-支持过渡动画：
-
-```tsx
-<Input
-  className="transition-all duration-300 hover:scale-105 hover:shadow-lg"
-  placeholder="悬停查看效果"
-/>
-```
-
-### 6. 自定义样式表
-
-支持自定义 CSS：
-
-```css
-.custom-input {
-  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-  border: none;
-  color: white;
-  font-weight: bold;
-}
-```
-
-```tsx
-<Input className="custom-input" labelClassName="custom-label" />
-```
-
-## 开发
+### 本地开发
 
 ```bash
+# 克隆项目
+git clone https://gitee.com/Cxl0831/cxl-component.git
+cd cxl-component
+
 # 安装依赖
 npm install
 
-# 开发模式
-npm run dev
+# 启动开发服务器
+npm run dev:vite
 
-# 构建
+# 构建项目
 npm run build
 
 # 代码检查
 npm run lint
+npm run lint:fix
 ```
 
-## 发布
+### 项目结构
+
+```
+src/
+├── components/           # 组件源码
+│   └── CardCarousel/    # 卡片切换组件
+├── utils/               # 工具函数
+│   └── cn.ts           # 类名合并工具
+├── styles.css          # 全局样式
+└── index.ts            # 入口文件
+```
+
+### 技术栈
+
+- **React 18** - 现代 React 特性
+- **TypeScript** - 类型安全
+- **Tailwind CSS** - 原子化 CSS
+- **tailwind-merge** - 智能样式合并
+- **Vite** - 快速构建工具
+- **Rollup** - 库打包工具
+
+## 🎯 最佳实践
+
+### 1. 样式定制
+
+```tsx
+// ✅ 推荐：使用 cn 函数合并类名
+import { cn } from 'cxl-component';
+
+<div className={cn(
+  'base-styles',
+  isActive && 'active-styles',
+  className
+)} />
+
+// ❌ 不推荐：直接字符串拼接
+<div className={`base-styles ${className}`} />
+```
+
+### 2. 响应式设计
+
+```tsx
+// ✅ 推荐：使用响应式类名
+<CardCarousel className="h-64 md:h-80 lg:h-96" visibleCount={3} cardWidth={120}>
+  {/* 卡片内容 */}
+</CardCarousel>
+```
+
+### 3. 性能优化
+
+```tsx
+// ✅ 推荐：使用 React.memo 优化重渲染
+const MemoizedCard = React.memo(({ item, index }) => (
+  <Card index={index}>
+    <div className="card-content">{item.title}</div>
+  </Card>
+));
+```
+
+## 📦 发布
 
 ```bash
 # 构建项目
 npm run build
 
-# 发布到npm
+# 发布到 npm
 npm publish
+
+# 发布到 Gitee
+git add .
+git commit -m "feat: 新功能"
+git push origin main
 ```
 
-## 许可证
+## 🤝 贡献
 
-MIT
+欢迎提交 Issue 和 Pull Request！
+
+1. Fork 项目
+2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 打开 Pull Request
+
+## 📄 许可证
+
+本项目基于 [MIT](LICENSE) 许可证开源。
+
+## 🔗 相关链接
+
+- [Gitee 仓库](https://gitee.com/Cxl0831/cxl-component)
+- [问题反馈](https://gitee.com/Cxl0831/cxl-component/issues)
+- [更新日志](CHANGELOG.md)
+
+---
+
+<div align="center">
+  <p>如果这个项目对你有帮助，请给个 ⭐️ 支持一下！</p>
+</div>
